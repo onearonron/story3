@@ -1,6 +1,59 @@
+# Virtual environments
 .venv/
-__pycache__/
-*.pyc
-board.db
+venv/
+env/
+ENV/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+
+# Packaging / distribution
+build/
+dist/
+site/
+.eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Test / coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Logs
+*.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Flask instance folder
+instance/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editor
 .vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

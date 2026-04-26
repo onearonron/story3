@@ -3,25 +3,56 @@
 {% block title %}게시글 상세 | THE BLOG{% endblock %}
 
 {% block content %}
-<article class="max-w-3xl mx-auto">
-  <div class="flex items-center gap-3 mb-4">
-    <span class="font-head text-xs uppercase bg-black text-white px-2 py-1">Post #{{ post['id'] }}</span>
-    <span class="font-head text-xs uppercase tracking-wider text-zinc-500">{{ post['created_at'] }}</span>
-  </div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <article class="lg:col-span-8 max-w-3xl">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-head text-xs uppercase bg-black text-white px-2 py-1">Post #{{ post['id'] }}</span>
+      <span class="font-head text-xs uppercase tracking-wider text-zinc-500">{{ post['created_at'] }}</span>
+    </div>
 
-  <h1 class="font-head text-4xl md:text-5xl font-bold leading-tight mb-8 border-b-2 border-black pb-6">{{ post['title'] }}</h1>
+    <h1 class="font-head text-4xl md:text-5xl font-bold leading-tight mb-8 border-b-2 border-black pb-6">{{ post['title'] }}</h1>
 
-  <div class="text-lg leading-8 whitespace-pre-line">
-    {{ post['content'] }}
-  </div>
+    {% if post['image_path'] %}
+      <div class="mb-8">
+        <img src="{{ url_for('static', filename=post['image_path']) }}" alt="게시글 이미지" class="w-full max-h-[460px] object-cover border-2 border-black" />
+      </div>
+    {% endif %}
 
-  <div class="mt-12 pt-8 border-t-4 border-black flex flex-col sm:flex-row gap-3">
-    <a href="{{ url_for('post_list') }}" class="inline-flex items-center justify-center border-2 border-black bg-black text-white font-head font-bold uppercase text-xs px-6 py-3 hover:bg-red-700 transition-colors">
-      목록으로
-    </a>
-    <a href="{{ url_for('post_create') }}" class="inline-flex items-center justify-center border-2 border-black font-head font-bold uppercase text-xs px-6 py-3 hover:bg-zinc-100 transition-colors">
-      새 글 작성
-    </a>
-  </div>
-</article>
+    <div class="text-lg leading-8 whitespace-pre-line">
+      {{ post['content'] }}
+    </div>
+
+    <div class="mt-12 pt-8 border-t-4 border-black flex flex-col sm:flex-row gap-3">
+      <a href="{{ url_for('post_list') }}" class="inline-flex items-center justify-center border-2 border-black bg-black text-white font-head font-bold uppercase text-xs px-6 py-3 hover:bg-red-700 transition-colors">
+        목록으로
+      </a>
+      <a href="{{ url_for('post_edit', post_id=post['id']) }}" class="inline-flex items-center justify-center border-2 border-black font-head font-bold uppercase text-xs px-6 py-3 hover:bg-zinc-100 transition-colors">
+        수정
+      </a>
+      <form method="post" action="{{ url_for('post_delete', post_id=post['id']) }}" onsubmit="return confirm('정말 삭제할까요?');">
+        <button type="submit" class="inline-flex items-center justify-center border-2 border-black bg-red-700 text-white font-head font-bold uppercase text-xs px-6 py-3 hover:bg-black transition-colors">
+          삭제
+        </button>
+      </form>
+      <a href="{{ url_for('post_create') }}" class="inline-flex items-center justify-center border-2 border-black font-head font-bold uppercase text-xs px-6 py-3 hover:bg-zinc-100 transition-colors">
+        새 글 작성
+      </a>
+    </div>
+  </article>
+
+  <aside class="lg:col-span-4 space-y-6">
+    <div class="border-2 border-black bg-white p-6 sticky top-28">
+      <p class="font-head text-xs uppercase tracking-widest text-zinc-500 mb-2">Sponsored</p>
+      <h3 class="font-head text-2xl font-bold uppercase mb-3">Ad Space</h3>
+      <p class="text-zinc-700 mb-5">Reach engaged readers on this editorial board with your product message.</p>
+      <a href="#" class="inline-flex items-center justify-center w-full border-2 border-black bg-red-700 text-white font-head font-bold uppercase text-xs px-5 py-2 hover:bg-black transition-colors">Advertise</a>
+    </div>
+
+    <div class="border-2 border-black bg-zinc-100 p-6">
+      <p class="font-head text-xs uppercase tracking-widest text-zinc-500 mb-2">Promotion</p>
+      <h4 class="font-head text-xl font-bold uppercase mb-2">Writer Pro Bundle</h4>
+      <p class="text-zinc-700 text-sm">Templates, analytics, and SEO tools for publishing teams.</p>
+    </div>
+  </aside>
+</div>
 {% endblock %}
