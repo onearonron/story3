@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}게시글 상세 | THE BLOG{% endblock %}
+
+{% block content %}
+<article class="max-w-3xl mx-auto">
+  <div class="flex items-center gap-3 mb-4">
+    <span class="font-head text-xs uppercase bg-black text-white px-2 py-1">Post #{{ post['id'] }}</span>
+    <span class="font-head text-xs uppercase tracking-wider text-zinc-500">{{ post['created_at'] }}</span>
+  </div>
+
+  <h1 class="font-head text-4xl md:text-5xl font-bold leading-tight mb-8 border-b-2 border-black pb-6">{{ post['title'] }}</h1>
+
+  <div class="text-lg leading-8 whitespace-pre-line">
+    {{ post['content'] }}
+  </div>
+
+  <div class="mt-12 pt-8 border-t-4 border-black flex flex-col sm:flex-row gap-3">
+    <a href="{{ url_for('post_list') }}" class="inline-flex items-center justify-center border-2 border-black bg-black text-white font-head font-bold uppercase text-xs px-6 py-3 hover:bg-red-700 transition-colors">
+      목록으로
+    </a>
+    <a href="{{ url_for('post_create') }}" class="inline-flex items-center justify-center border-2 border-black font-head font-bold uppercase text-xs px-6 py-3 hover:bg-zinc-100 transition-colors">
+      새 글 작성
+    </a>
+  </div>
+</article>
+{% endblock %}

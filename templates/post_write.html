@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}글쓰기 | THE BLOG{% endblock %}
+
+{% block content %}
+<section class="border-b-4 border-black pb-8 mb-10">
+  <h1 class="font-head text-4xl md:text-5xl font-bold uppercase">Create Post</h1>
+  <p class="text-zinc-600 mt-3">제목과 내용을 입력해 새 게시글을 발행하세요.</p>
+</section>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <div class="lg:col-span-8">
+    <form method="post" class="space-y-6">
+      <div>
+        <label for="title" class="block font-head font-bold uppercase text-sm mb-2">제목</label>
+        <input id="title" name="title" type="text" required class="w-full h-14 border-2 border-black px-4 text-xl font-head focus:border-red-700 focus:ring-0" placeholder="헤드라인을 입력하세요" value="{{ request.form.get('title', '') }}" />
+      </div>
+
+      <div>
+        <label for="content" class="block font-head font-bold uppercase text-sm mb-2">내용</label>
+        <textarea id="content" name="content" required class="w-full min-h-[360px] border-2 border-black p-4 text-base leading-7 focus:border-red-700 focus:ring-0" placeholder="본문을 입력하세요">{{ request.form.get('content', '') }}</textarea>
+      </div>
+
+      {% if error_message %}
+        <div class="border-2 border-red-700 bg-red-50 text-red-800 px-4 py-3 font-head font-bold uppercase text-xs">{{ error_message }}</div>
+      {% endif %}
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="submit" class="border-2 border-black bg-red-700 text-white font-head font-bold uppercase text-xs px-7 py-3 hover:bg-black transition-colors">
+          Publish
+        </button>
+        <a href="{{ url_for('post_list') }}" class="inline-flex items-center justify-center border-2 border-black font-head font-bold uppercase text-xs px-7 py-3 hover:bg-zinc-100 transition-colors">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <aside class="lg:col-span-4">
+    <div class="border-2 border-black bg-white p-6">
+      <h2 class="font-head text-2xl font-bold uppercase mb-4">Guide</h2>
+      <ul class="space-y-3 text-sm text-zinc-700">
+        <li>제목은 핵심 메시지가 보이게 작성하세요.</li>
+        <li>문단을 나눠 가독성을 높이세요.</li>
+        <li>저장 후 목록에서 글을 확인할 수 있습니다.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

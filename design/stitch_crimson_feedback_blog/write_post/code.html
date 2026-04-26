@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Write New Post - THE BLOG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#ffb4a8",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "surface-container-high": "#e9e8e7",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#ffdad4",
+                        "surface-variant": "#e4e2e2",
+                        "outline-variant": "#ebbbb4",
+                        "primary-container": "#eb0000",
+                        "on-error-container": "#93000a",
+                        "surface": "#fbf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container": "#efeded",
+                        "on-tertiary-container": "#fcfcfc",
+                        "inverse-surface": "#303031",
+                        "surface-dim": "#dbdad9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#737575",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#5b5c5c",
+                        "on-primary-container": "#fffbff",
+                        "background": "#fbf9f8",
+                        "primary": "#bc0100",
+                        "surface-bright": "#fbf9f8",
+                        "surface-tint": "#c00100",
+                        "on-secondary-container": "#636262",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "outline": "#956d67",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-fixed-variant": "#930100",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-background": "#1b1c1c",
+                        "on-primary-fixed": "#410000",
+                        "surface-container-low": "#f5f3f3",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary": "#5f5e5e",
+                        "on-surface-variant": "#603e39",
+                        "secondary-container": "#e2dfde",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "xxl": "64px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h1": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f8;
+            color: #1b1c1c;
+        }
+        ::placeholder {
+            color: #956d67;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-black docked full-width top-0 border-b-2 border-black dark:border-white fixed z-50 w-full">
+<div class="flex justify-between items-center w-full px-4 md:px-12 h-20 max-w-[1200px] mx-auto">
+<div class="text-3xl font-black italic text-red-600 dark:text-red-500 uppercase font-['Space_Grotesk']">
+                THE BLOG
+            </div>
+<nav class="hidden md:flex space-x-8 items-center h-full">
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-tight text-black dark:text-white hover:text-red-600" href="#">Latest</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-tight text-black dark:text-white hover:text-red-600" href="#">Trending</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-tight text-black dark:text-white hover:text-red-600" href="#">Categories</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="font-['Space_Grotesk'] font-bold uppercase tracking-tight px-6 py-2 bg-red-600 text-white hover:bg-black transition-all duration-75 scale-95 active:scale-90">
+                    Subscribe
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-24 px-4 md:px-margin-desktop max-w-[1200px] mx-auto">
+<!-- Header Section -->
+<div class="mb-xl border-b-4 border-black pb-8">
+<h1 class="font-h1 text-h1 uppercase mb-sm">Create Post</h1>
+<p class="font-label-caps text-label-caps text-secondary">Draft your next breakthrough editorial</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Writing Form -->
+<div class="lg:col-span-8">
+<form class="space-y-lg">
+<!-- Title Input -->
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps block text-black">제목 입력 (Title)</label>
+<input class="w-full h-16 px-md font-h3 text-h3 bg-white border-2 border-black focus:border-primary focus:ring-0 outline-none transition-colors" placeholder="Enter your headline here..." type="text"/>
+</div>
+<!-- Toolbar Simulation (Stylized) -->
+<div class="flex flex-wrap gap-2 p-2 border-x-2 border-t-2 border-black bg-surface-container-low">
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all" type="button"><span class="material-symbols-outlined">format_bold</span></button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all" type="button"><span class="material-symbols-outlined">format_italic</span></button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all" type="button"><span class="material-symbols-outlined">link</span></button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all" type="button"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all" type="button"><span class="material-symbols-outlined">image</span></button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all" type="button"><span class="material-symbols-outlined">format_quote</span></button>
+</div>
+<!-- Content Textarea -->
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps block text-black">내용 입력 (Content)</label>
+<textarea class="w-full min-h-[500px] p-md font-body-lg text-body-lg bg-white border-2 border-black focus:border-primary focus:ring-0 outline-none transition-colors resize-none" placeholder="Start writing your story..."></textarea>
+</div>
+<!-- Actions for Mobile (Hidden on Desktop) -->
+<div class="flex md:hidden flex-col gap-4 pt-lg">
+<button class="w-full h-14 bg-primary text-white font-label-caps text-label-caps uppercase hover:bg-black transition-all" type="submit">Publish</button>
+<button class="w-full h-14 border-2 border-black text-black font-label-caps text-label-caps uppercase hover:bg-surface-variant transition-all" type="button">Cancel</button>
+</div>
+</form>
+</div>
+<!-- Right Column: Settings / Metadata -->
+<div class="lg:col-span-4 space-y-lg">
+<!-- Publishing Sidebar -->
+<div class="border-2 border-black p-lg bg-white sticky top-32">
+<h3 class="font-h3 text-h3 uppercase mb-lg border-b-2 border-black pb-2">Settings</h3>
+<div class="space-y-lg">
+<div class="space-y-sm">
+<span class="font-label-caps text-label-caps block">Category</span>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1 bg-black text-white text-xs font-bold uppercase">Politics</button>
+<button class="px-3 py-1 bg-surface-variant text-black text-xs font-bold uppercase hover:bg-black hover:text-white">Tech</button>
+<button class="px-3 py-1 bg-surface-variant text-black text-xs font-bold uppercase hover:bg-black hover:text-white">Culture</button>
+</div>
+</div>
+<div class="space-y-sm">
+<span class="font-label-caps text-label-caps block">Featured Image</span>
+<div class="aspect-video w-full bg-surface-container-high border-2 border-dashed border-black flex items-center justify-center cursor-pointer group hover:bg-white transition-colors overflow-hidden">
+<img alt="preview" class="hidden w-full h-full object-cover" data-alt="a minimalist grey background with a subtle paper texture and a central camera icon for image upload placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2U79yxhpA3T1KUWjxPobGyHtstNbKhaXlu0-gwk72vQsVDG_CxFcfannzwnz6iH-412pGyRTliUjRMdY0hk84VD4XUJ5F294tk0UWXXDvRawCPBpO6kmDfQCJK2Rh2MaxEGodpa2e6Pjota1BjDM9EQuNjCuJvlytkx8FXNbVE3Mc60uiw_6ssSqwNpcnwxS_Q_F8jYUdcnkKAOKdDOzRDOiPPffNyjf0B3wx6FwhXd_KN6FaxKn1OWlXdZW7I97IAWAVN7aPtcw"/>
+<div class="text-center group-hover:text-primary">
+<span class="material-symbols-outlined text-4xl">add_photo_alternate</span>
+<p class="font-label-caps text-[10px] uppercase mt-2">Upload Hero</p>
+</div>
+</div>
+</div>
+<div class="space-y-sm">
+<span class="font-label-caps text-label-caps block">Tags</span>
+<input class="w-full border-2 border-black p-2 font-body-md focus:border-primary outline-none" placeholder="Add tags..." type="text"/>
+</div>
+<div class="pt-lg space-y-4 hidden md:block">
+<button class="w-full h-14 bg-primary text-white font-label-caps text-label-caps uppercase hover:bg-black transition-all transform active:scale-95" type="submit">Publish</button>
+<button class="w-full h-14 border-2 border-black text-black font-label-caps text-label-caps uppercase hover:bg-surface-variant transition-all transform active:scale-95" type="button">Cancel</button>
+</div>
+</div>
+</div>
+<!-- Guidelines Card -->
+<div class="p-lg bg-black text-white space-y-md">
+<h4 class="font-label-caps text-label-caps text-primary uppercase">Editorial Standards</h4>
+<ul class="text-xs space-y-2 font-body-md opacity-80">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm pt-0.5">check_circle</span>
+<span>Verify all sources before publishing.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm pt-0.5">check_circle</span>
+<span>Headlines must be concise and assertive.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm pt-0.5">check_circle</span>
+<span>Ensure at least one high-resolution header image.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-white dark:bg-black flex justify-around items-stretch overflow-hidden border-t-2 border-black dark:border-white z-50">
+<a class="flex flex-col items-center justify-center text-black dark:text-white w-full h-full hover:bg-zinc-100 font-['Space_Grotesk'] text-[10px] font-bold uppercase transition-colors duration-100" href="#">
+<span class="material-symbols-outlined">article</span>
+<span>Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-red-600 text-white w-full h-full font-['Space_Grotesk'] text-[10px] font-bold uppercase transition-colors duration-100" href="#">
+<span class="material-symbols-outlined">add_box</span>
+<span>Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-black dark:text-white w-full h-full hover:bg-zinc-100 font-['Space_Grotesk'] text-[10px] font-bold uppercase transition-colors duration-100" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span>Saved</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full border-t-4 border-red-600 bg-black dark:bg-zinc-900 py-12 px-8">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center w-full gap-8">
+<div class="text-red-600 font-black text-2xl font-['Space_Grotesk'] uppercase italic">
+                THE BLOG BOARD
+            </div>
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">About</a>
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">Privacy</a>
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">Terms</a>
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">Contact</a>
+</div>
+<div class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-white opacity-60">
+                © 2024 THE BLOG BOARD. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<!-- Progress Bar (Editorial Scroll Depth Simulation) -->
+<div class="fixed top-20 left-0 w-0 h-1 bg-primary z-[60]"></div>
+</body></html>

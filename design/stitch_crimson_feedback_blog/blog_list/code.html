@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE BLOG - Latest Articles</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Space+Grotesk:wght@600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#ffb4a8",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "surface-container-high": "#e9e8e7",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#ffdad4",
+                        "surface-variant": "#e4e2e2",
+                        "secondary-fixed": "#e5e2e1",
+                        "outline-variant": "#ebbbb4",
+                        "primary-container": "#eb0000",
+                        "on-error-container": "#93000a",
+                        "surface": "#fbf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container": "#efeded",
+                        "on-tertiary-container": "#fcfcfc",
+                        "inverse-surface": "#303031",
+                        "surface-dim": "#dbdad9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#737575",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#5b5c5c",
+                        "on-primary-container": "#fffbff",
+                        "background": "#fbf9f8",
+                        "primary": "#bc0100",
+                        "surface-bright": "#fbf9f8",
+                        "surface-tint": "#c00100",
+                        "on-secondary-container": "#636262",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "outline": "#956d67",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-fixed-variant": "#930100",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-background": "#1b1c1c",
+                        "on-primary-fixed": "#410000",
+                        "surface-container-low": "#f5f3f3",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary": "#5f5e5e",
+                        "on-surface-variant": "#603e39",
+                        "secondary-container": "#e2dfde",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "xxl": "64px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h1": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .bento-item {
+            grid-column: span 12;
+        }
+        @media (min-width: 768px) {
+            .bento-item-6 { grid-column: span 6; }
+            .bento-item-8 { grid-column: span 8; }
+            .bento-item-4 { grid-column: span 4; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- Scroll Progress Bar -->
+<div class="fixed top-0 left-0 w-full h-[4px] bg-primary-container z-[100]"></div>
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-black border-b-2 border-black dark:border-white fixed top-0 w-full z-50">
+<div class="flex justify-between items-center w-full px-4 md:px-12 h-20 max-w-[1200px] mx-auto">
+<div class="text-3xl font-black italic text-red-600 dark:text-red-500 uppercase font-['Space_Grotesk'] tracking-tight">THE BLOG</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-red-600 border-b-4 border-red-600 pb-1 font-['Space_Grotesk'] font-bold uppercase tracking-tight" href="#">Latest</a>
+<a class="text-black dark:text-white hover:text-red-600 transition-all duration-75 font-['Space_Grotesk'] font-bold uppercase tracking-tight" href="#">Trending</a>
+<a class="text-black dark:text-white hover:text-red-600 transition-all duration-75 font-['Space_Grotesk'] font-bold uppercase tracking-tight" href="#">Categories</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-2xl p-2 hover:bg-red-600 hover:text-white transition-all duration-75 active:scale-90">search</button>
+<button class="hidden md:block bg-primary px-6 py-2 text-white font-label-caps uppercase hover:bg-black transition-all active:scale-95">Subscribe</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-24 px-4 md:px-12 max-w-[1200px] mx-auto min-h-screen">
+<!-- Hero Featured Section -->
+<section class="mb-xxl border-b-4 border-black pb-12">
+<div class="flex flex-col md:flex-row gap-lg">
+<div class="flex-1">
+<span class="inline-block bg-primary text-white font-label-caps px-3 py-1 mb-4">Featured Story</span>
+<h1 class="font-h1 text-h1 mb-6">The Future of Digital Typography in Minimalist Editorial Design</h1>
+<p class="font-body-lg text-body-lg text-secondary mb-8 max-w-2xl">Exploring how high-contrast layouts and variable fonts are redefining the way we consume long-form journalism in 2024.</p>
+<div class="flex items-center gap-4 text-secondary font-label-caps">
+<span>BY ELIAS VANCE</span>
+<span class="w-1 h-1 bg-primary rounded-full"></span>
+<span>작성 시각: 2 HOURS AGO</span>
+</div>
+</div>
+<div class="w-full md:w-[400px] h-[300px] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern vintage computer hardware and typography posters in a clean minimalist studio setting with sharp shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsdqTLIqe8nWVGw24VUIkMVQGUcOWsdHaKhWyGl_0GmQtY7hYtAk8_CSv5IoahYRAo0gVvuZDeN-O2eO0dBfXCCqMpfFNA_e48dwT6cjOthOeksApT1ybaqagwIrw0BUaKLwZB1wqbPD3KnQOoa60gRWtYUZ1f73z3_fYrc2Eclhuac0OKHNlKKLd2gtjg89twXBUQL5Zr-6wpuX8hmSjJpR_HcUxP-9nzWB2ppIesZBAQyOmHy488ASt7uEu0sw3J058nAYk2lrk"/>
+</div>
+</div>
+</section>
+<!-- Bento Grid Article List -->
+<div class="bento-grid">
+<!-- Article Card 1: Large -->
+<article class="bento-item bento-item-8 border-2 border-black p-lg bg-white flex flex-col justify-between hover:bg-surface-container-low transition-colors group">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-caps text-primary">CULTURE</span>
+<span class="font-label-caps text-secondary">작성 시각: 2024.05.20 14:30</span>
+</div>
+<h2 class="font-h2 text-h2 mb-4 group-hover:text-primary transition-colors">Why "The Grid" is Still the Most Powerful Tool in Graphic Design</h2>
+<p class="font-body-md text-body-md text-secondary mb-8">Modern editorial layouts rely heavily on grid systems that haven't changed much since the Swiss Style revolution. Here is why.</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-black overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a professional male editor with glasses looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5Xpm1uKRGdXllyJFq4YNoWh68CmUpv-5pd6e4NUc1_nG80YoPDKWqAagYFjNWFJ6YTiYltYOSzQ2N4yNbv8NkBp3DfNnRU7kbZ18A8BWnbBnXkRzp9S2i2hp4Ho-pkJSQqWcll46jpVoWSCzU7BUUGsLx6iwjaU_pzWIMyj7iXZU5YN0VXlOzAp7CfVQsCoFTVugnn2vBALpPj5NK1qNX2NV8q_nVrXC3eQWmMbB2BZiG5FWm9fJ98UoynGh8N9hxOv7JIMojtn0"/>
+</div>
+<span class="font-label-caps">MARCUS CHEN</span>
+</div>
+<button class="material-symbols-outlined font-bold group-hover:translate-x-2 transition-transform">arrow_forward</button>
+</div>
+</article>
+<!-- Article Card 2: Square Tall -->
+<article class="bento-item bento-item-4 border-2 border-black p-lg bg-surface-container flex flex-col hover:bg-white transition-colors group">
+<div class="h-48 mb-6 overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Close up of a person using a tablet to draw digital art in a brightly lit modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL697KcDbxfv4tUuK0LBBIQRf04-n8zRCLfGadYnrFjeW2T6jDsnIxkNO_LstoplwWrCXEnB1ZgEhQC1JqXu1Pvk8UEmzcQE8kZBpv1-r4HiWTDKm4hjwS9zy5Un5tCJew5y-iTKigsXsNpPy9iYPG4SH0U1v4WM-6-sTok2B9tXdo3KxDC00hm7rUINhWkcy0Usn9af5hE2ZgkRlqFVcHDbza1Ios75Df6zQnO798pp0fPQzhf2wJENt5ahkDTWJA_OGuYQmVjOY"/>
+</div>
+<div class="flex-grow">
+<span class="font-label-caps text-secondary mb-2 block">작성 시각: TODAY</span>
+<h3 class="font-h3 text-h3 mb-4">Designing for Hyper-Speed News</h3>
+<p class="font-body-md text-body-md text-secondary">How UI designers are tackling the challenge of 24/7 information flow.</p>
+</div>
+</article>
+<!-- Article Card 3: Wide Bottom -->
+<article class="bento-item bento-item-6 border-2 border-black p-lg bg-white hover:bg-surface-container-low transition-colors group">
+<div class="flex flex-col h-full">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-black text-white px-2 py-0.5 font-label-caps">OPINION</span>
+<span class="font-label-caps text-secondary">작성 시각: 12:45</span>
+</div>
+<h3 class="font-h3 text-h3 mb-4 group-hover:text-primary transition-colors">Minimalism isn't Boring, Your Branding Is.</h3>
+<p class="font-body-md text-body-md text-secondary mb-6">A deep dive into why some minimalist brands fail to connect emotionally while others thrive.</p>
+<div class="mt-auto pt-6 border-t border-black/10 font-label-caps text-black">READ MORE — 5 MIN READ</div>
+</div>
+</article>
+<!-- Article Card 4: Detailed Small -->
+<article class="bento-item bento-item-6 border-2 border-black p-lg bg-black text-white hover:bg-primary transition-colors">
+<div class="flex flex-col h-full">
+<span class="font-label-caps text-zinc-400 mb-2">작성 시각: YESTERDAY</span>
+<h3 class="font-h3 text-h3 mb-4">The Ethics of AI in Photojournalism</h3>
+<p class="font-body-md text-body-md text-zinc-300 mb-6">Where do we draw the line between enhancement and manipulation in the age of generative models?</p>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-label-caps">SARA JENKINS</span>
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+</div>
+</article>
+<!-- Regular List Style for remaining content -->
+<div class="bento-item mt-8">
+<div class="flex items-center justify-between mb-8 border-b-2 border-black pb-2">
+<h2 class="font-h2 text-h2 uppercase">Archives</h2>
+<span class="font-label-caps">VIEW ALL ARTICLES (142)</span>
+</div>
+<div class="divide-y divide-black">
+<div class="py-6 flex flex-col md:flex-row md:items-center justify-between group hover:pl-4 transition-all">
+<div class="max-w-2xl">
+<span class="font-label-caps text-secondary block mb-1">작성 시각: MAY 18, 2024</span>
+<h3 class="font-h3 text-h3 group-hover:text-primary transition-colors">The Architecture of Sound: How Spatial Audio is Changing Storytelling</h3>
+</div>
+<span class="material-symbols-outlined text-4xl mt-4 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+</div>
+<div class="py-6 flex flex-col md:flex-row md:items-center justify-between group hover:pl-4 transition-all">
+<div class="max-w-2xl">
+<span class="font-label-caps text-secondary block mb-1">작성 시각: MAY 15, 2024</span>
+<h3 class="font-h3 text-h3 group-hover:text-primary transition-colors">Carbon-Neutral Servers: The Hidden Cost of Hosting</h3>
+</div>
+<span class="material-symbols-outlined text-4xl mt-4 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+</div>
+<div class="py-6 flex flex-col md:flex-row md:items-center justify-between group hover:pl-4 transition-all">
+<div class="max-w-2xl">
+<span class="font-label-caps text-secondary block mb-1">작성 시각: MAY 12, 2024</span>
+<h3 class="font-h3 text-h3 group-hover:text-primary transition-colors">Dark Mode vs Light Mode: The Definitive Accessibility Guide</h3>
+</div>
+<span class="material-symbols-outlined text-4xl mt-4 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-8 md:bottom-12 md:right-12 bg-primary text-white w-16 h-16 flex items-center justify-center shadow-2xl hover:bg-black transition-all active:scale-90 z-[60] border-2 border-black">
+<span class="material-symbols-outlined text-3xl">add_box</span>
+</button>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-white dark:bg-black border-t-2 border-black dark:border-white flex justify-around items-stretch overflow-hidden z-50">
+<a class="flex flex-col items-center justify-center bg-red-600 text-white w-full h-full" href="#">
+<span class="material-symbols-outlined">article</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-black dark:text-white w-full h-full hover:bg-zinc-100 transition-colors" href="#">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-black dark:text-white w-full h-full hover:bg-zinc-100 transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">Saved</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-black dark:bg-zinc-900 border-t-4 border-red-600 pt-16 pb-32 md:pb-16 text-white">
+<div class="max-w-[1200px] mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+<div class="mb-8 md:mb-0">
+<div class="text-3xl font-black text-red-600 uppercase font-['Space_Grotesk'] mb-2">THE BLOG</div>
+<p class="font-body-md text-zinc-400 max-w-xs">Pushing the boundaries of digital journalism through design and truth.</p>
+</div>
+<div class="flex flex-wrap gap-8">
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">About</a>
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">Privacy</a>
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">Terms</a>
+<a class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white hover:underline" href="#">Contact</a>
+</div>
+</div>
+<div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-zinc-500">© 2024 THE BLOG BOARD. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-zinc-500 hover:text-red-500 cursor-pointer">rss_feed</span>
+<span class="material-symbols-outlined text-zinc-500 hover:text-red-500 cursor-pointer">share</span>
+<span class="material-symbols-outlined text-zinc-500 hover:text-red-500 cursor-pointer">mail</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

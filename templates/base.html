@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}THE BLOG BOARD{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf9f8;
+      --text: #1b1c1c;
+      --primary: #bc0100;
+      --line: #111111;
+      --muted: #6a6665;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .font-head {
+      font-family: "Space Grotesk", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="fixed top-0 left-0 h-1 w-full bg-red-600 z-50"></div>
+
+  <header class="bg-white border-b-2 border-black sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 md:px-10 h-20 flex items-center justify-between">
+      <a href="{{ url_for('post_list') }}" class="font-head text-3xl font-black italic uppercase text-red-700 tracking-tight">THE BLOG</a>
+      <nav class="hidden md:flex items-center gap-7 font-head font-bold uppercase text-sm tracking-wide">
+        <a href="{{ url_for('post_list') }}" class="hover:text-red-700">Latest</a>
+        <a href="{{ url_for('post_create') }}" class="hover:text-red-700">Create</a>
+      </nav>
+      <a href="{{ url_for('post_create') }}" class="border-2 border-black bg-red-700 text-white font-head font-bold uppercase text-xs px-5 py-2 hover:bg-black transition-colors">Write</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 md:px-10 py-10 md:py-14 min-h-[70vh]">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t-4 border-red-700 bg-black text-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 md:px-10 py-8 flex flex-col md:flex-row gap-5 md:items-center md:justify-between">
+      <div class="font-head font-black italic text-red-600 uppercase text-xl">THE BLOG BOARD</div>
+      <div class="font-head text-xs uppercase tracking-widest text-zinc-400">Simple Flask + SQLite Board</div>
+    </div>
+  </footer>
+</body>
+</html>

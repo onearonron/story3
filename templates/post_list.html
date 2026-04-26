@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}게시글 목록 | THE BLOG{% endblock %}
+
+{% block content %}
+<section class="border-b-4 border-black pb-8 mb-10">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+    <div>
+      <h1 class="font-head text-4xl md:text-5xl font-bold uppercase">Latest Posts</h1>
+      <p class="text-zinc-600 mt-3">작성된 글을 최신순으로 보여줍니다.</p>
+    </div>
+    <a href="{{ url_for('post_create') }}" class="inline-flex items-center justify-center border-2 border-black bg-red-700 text-white font-head font-bold uppercase text-xs px-6 py-3 hover:bg-black transition-colors">
+      새 글 작성
+    </a>
+  </div>
+</section>
+
+{% if posts %}
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+    {% for post in posts %}
+      <article class="md:col-span-6 border-2 border-black bg-white p-6 hover:bg-zinc-50 transition-colors flex flex-col">
+        <div class="font-head text-xs uppercase tracking-wider text-zinc-500 mb-3">작성 시각: {{ post['created_at'] }}</div>
+        <h2 class="font-head text-2xl font-bold leading-tight mb-3">{{ post['title'] }}</h2>
+        <p class="text-zinc-700 mb-6 whitespace-pre-line">{{ post['content'][:180] }}{% if post['content']|length > 180 %}...{% endif %}</p>
+        <a href="{{ url_for('post_detail', post_id=post['id']) }}" class="mt-auto font-head font-bold uppercase text-sm text-red-700 hover:text-black">Read More</a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="border-2 border-black bg-white p-8 text-center">
+    <p class="font-head uppercase text-lg">아직 게시글이 없습니다.</p>
+    <p class="text-zinc-600 mt-2">첫 글을 작성해보세요.</p>
+  </div>
+{% endif %}
+{% endblock %}
